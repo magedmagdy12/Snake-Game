@@ -1,33 +1,39 @@
-#snake class:
-#method: create snake
-#method: move snake
-
 from turtle import Turtle
-
-
 class Snake:
-    def __init__(self): #لما بعمل اوبجيكت من الكلاس دا كاني بقول يا اوبجيكت او مثلا يا سام انزل اعمل اللي تحت
-        self.turtles=[]# سيلف هنا راحت ل الاوبجيكت اللي هو ماي سنيك 
-        self.positions=[(-20,0),(-40,0),(0,0),(20,0),(40,0),(60,0)]
+    def __init__(self):
+        self.turtles=[]
+        self.position=[(-40,0),(-20,0),(0,0),(20,0),(40,0)]
         self.create_snake()
-    
+        self.head=self.turtles[-1]
     def create_snake(self):
-        
-        for i in range(len(self.positions)): #for i in (self.positions):
+        for i in range(len(self.position)):
             new_turtle=Turtle("square")
             new_turtle.color("white")
             new_turtle.penup()
-            new_turtle.goto(self.positions[i])# طالما جوا الكلاس يبقى نحط سيلف انما لما كانت برا الكلاس كنا بنحطها من غير سيلف
+            new_turtle.goto(self.position[i])
             self.turtles.append(new_turtle)
+
     def move(self):
         for i in range(len(self.turtles)-1):
             self.turtles[i].goto(self.turtles[i+1].pos())
-        self.turtles[-1].forward(20)
+        self.head.forward(20)
     def up(self):
-        self.turtles[-1].setheading(90)# اتجاه للاتجاه اللي عايزينه
-    def down(self):
-        self.turtles[-1].setheading(270)
-    def left(self):
-        self.turtles[-1].setheading(180)
-    def right(self):
-        self.turtles[-1].setheading(0)
+        self.head.setheading(90)
+    def down (self):
+        self.head.setheading(270)
+    def right (self):
+        self.head.setheading(0)
+    def left (self):
+        self.head.setheading(180)
+
+    def extend(self):
+        new_segment=Turtle("square")
+        new_segment.color("white")
+        new_segment.penup()
+        new_segment.goto(self.turtles[0].pos())
+        self.turtles.insert(0,new_segment)# .insert(index,element)لاضافة عنصر على الليست في مكان محدد
+
+
+
+
+
